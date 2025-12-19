@@ -30,6 +30,24 @@ Pre-append `DEBUG=flipdot*,ascii*` to run commands, eg:
 DEBUG=flipdot*,ascii* node app.js -p /dev/ttyUSB0 -r 7 -c 56
 ```
 
+## Dev containers in Windows
+
+If using WSL the USB adapter needs to be attached to wsl before it can appear as a device in the container (/dev/ttyUSB0).
+
+In Windows list the attached USB devices. Find the BUSID of the RS 485 adapter, eg 1-9
+
+```
+usbipd list
+```
+
+Once the BUSID is identified share and attach it to WSL with
+
+```
+usbipd bind --busid xxxx
+usbipd attach --wsl --busid xxxx
+```
+
+
 ## Notes
 
 * See the node module for issues: https://github.com/tuna-f1sh/node-flipdot
