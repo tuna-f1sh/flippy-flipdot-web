@@ -20,17 +20,17 @@
   "author": "John Whittington <node@jbrengineering.co.uk> (http://jbrengineering.co.uk)",
   "license": "GPL-3.0",
   "dependencies": {
-    "args": "^3.0.7",
-    "dateformat": "^3.0.2",
-    "dotenv": "^4.0.0",
-    "express": "^4.16.2",
-    "figlet": "^1.2.0",
+    "args": "^5.0.3",
+    "dateformat": "^5.0.3",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "figlet": "^1.9.4",
     "flipdot-display": "^1.2.0",
-    "serialport": "^8.0.0",
-    "socket.io": "^2.0.3",
+    "serialport": "^13.0.0",
+    "socket.io": "^4.8.1",
     "twitter": "^1.7.1"
   },
   "devDependencies": {
-    "eslint-config-google": "^0.9.1"
+    "eslint-config-google": "^0.14.0"
   }
 }

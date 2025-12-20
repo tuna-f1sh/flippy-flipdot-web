@@ -22,16 +22,15 @@ args
 const flags = args.parse(process.argv)
 
 // Flipdot stuff
-var dateFormat = require('dateformat')
+var dateFormat = require('dateformat').default
 var FlipDot = require('flipdot-display')
 // Mock serial port in case emulating
 
 // Make the port
 // Emulate if no args passed or asked to
 if (flags.emulate ||  (process.argv.length < 3)) {
-  const SerialPort = require('serialport/test')
-  const MockBinding = SerialPort.Binding
-  MockBinding.createPort('/dev/ROBOT', { echo: true })
+  const { MockBinding } = require('@serialport/binding-mock')
+  MockBinding.createPort('/dev/ROBOT', { echo: true, record: true })
   var flippy = new FlipDot('/dev/ROBOT',flags.address,flags.rows,flags.columns);
 } else {
   var flippy = new FlipDot(flags.port,flags.address,flags.rows,flags.columns);
